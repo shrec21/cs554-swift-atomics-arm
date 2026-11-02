@@ -1,0 +1,13 @@
+Test MP+rel+acq Allowed
+States 3
+1:X0=0; 1:X2=0;
+1:X0=0; 1:X2=1;
+1:X0=1; 1:X2=1;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (1:X0=1 /\ 1:X2=0)
+Observation MP+rel+acq Never 0 3
+Time MP+rel+acq 0.01
+Hash=d634f4a4e53b49ec70069a662efe7c5d
+
