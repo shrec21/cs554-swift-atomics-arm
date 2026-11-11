@@ -6,3 +6,8 @@
 | store, releasing | stlr | MP |
 | load, relaxed | ldr | MP |
 | load, acquiring | ldapr (not ldar) | MP |
+| store, sequentiallyConsistent | stlr | SB |
+| load, sequentiallyConsistent | ldar (not ldapr) | SB |
+
+Note: acquiring loads use ldapr, but SC loads use ldar. SB+sc-ldapr shows
+ldapr would let SB's bad outcome happen, so ldar is required for SC.
