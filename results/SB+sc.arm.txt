@@ -1,0 +1,13 @@
+Test SB+sc Allowed
+States 3
+0:X2=0; 1:X2=1;
+0:X2=1; 1:X2=0;
+0:X2=1; 1:X2=1;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (0:X2=0 /\ 1:X2=0)
+Observation SB+sc Never 0 3
+Time SB+sc 0.01
+Hash=3ee96eca5561f2795f9f797447a234dd
+
