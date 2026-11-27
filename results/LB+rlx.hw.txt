@@ -1,0 +1,65 @@
+gcc -Wall -std=gnu99 -O2 -O2 -c outs.c
+gcc -Wall -std=gnu99 -O2 -O2 -c utils.c
+gcc -Wall -std=gnu99 -O2 -O2 -c litmus_rand.c
+gcc -Wall -std=gnu99 -O2  -o LB+rlx.arm.exe outs.o utils.o litmus_rand.o LB+rlx.arm.c
+gcc -Wall -std=gnu99 -O2 -S LB+rlx.arm.c
+awk -f show.awk LB+rlx.arm.s > LB+rlx.arm.t
+rm LB+rlx.arm.s
+Fri Nov 27 16:13:26 CST 2026
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Results for litmus/LB+rlx.arm.litmus %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+AArch64 LB+rlx
+
+{
+ 0:X1=x; 0:X3=y;
+ 1:X1=y; 1:X3=x;
+}
+ P0          | P1          ;
+ LDR W0,[X1] | LDR W0,[X1] ;
+ MOV W2,#1   | MOV W2,#1   ;
+ STR W2,[X3] | STR W2,[X3] ;
+
+exists (0:X0=1 /\ 1:X0=1)
+Generated assembler
+	;START _litmus_P0
+	ldr	w17, [x15]
+	mov	w0, #1                          ; =0x1
+	str	w0, [x16]
+	;START _litmus_P1
+	ldr	w17, [x15]
+	mov	w0, #1                          ; =0x1
+	str	w0, [x16]
+Test LB+rlx Allowed
+Histogram (3 states)
+55    :>0:X0=0; 1:X0=0;
+4999971:>0:X0=1; 1:X0=0;
+4999974:>0:X0=0; 1:X0=1;
+No
+
+Witnesses
+Positive: 0, Negative: 10000000
+Condition exists (0:X0=1 /\ 1:X0=1) is NOT validated
+Hash=c913e27eb60f622be0f95306bf58afc1
+Observation LB+rlx Never 0 10000000
+Time LB+rlx 0.48
+Revision exported, version 7.58
+Command line: litmus7 -os mac -affinity none -r 100 -o hw/LB+rlx litmus/LB+rlx.arm.litmus
+Parameters
+#define SIZE_OF_TEST 100000
+#define NUMBER_OF_RUN 100
+#define AVAIL 1
+#define STRIDE (-1)
+#define MAX_LOOP 0
+/* gcc options: -Wall -std=gnu99 -O2 */
+/* barrier: user */
+/* launch: changing */
+/* affinity: none */
+/* memory: direct */
+/* safer: write */
+/* preload: random */
+/* speedcheck: no */
+/* alloc: dynamic */
+GCC=gcc
+LITMUSOPTS=
+Fri Nov 27 16:13:27 CST 2026
