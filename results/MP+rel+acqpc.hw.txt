@@ -1,0 +1,66 @@
+gcc -Wall -std=gnu99 -O2 -O2 -c outs.c
+gcc -Wall -std=gnu99 -O2 -O2 -c utils.c
+gcc -Wall -std=gnu99 -O2 -O2 -c litmus_rand.c
+gcc -Wall -std=gnu99 -O2  -o MP+rel+acqpc.arm.exe outs.o utils.o litmus_rand.o MP+rel+acqpc.arm.c
+gcc -Wall -std=gnu99 -O2 -S MP+rel+acqpc.arm.c
+awk -f show.awk MP+rel+acqpc.arm.s > MP+rel+acqpc.arm.t
+rm MP+rel+acqpc.arm.s
+Fri Nov 27 16:12:45 CST 2026
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Results for litmus/MP+rel+acqpc.arm.litmus %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+AArch64 MP+rel+acqpc
+
+{
+ 0:X1=x; 0:X3=y;
+ 1:X1=y; 1:X3=x;
+}
+ P0           | P1            ;
+ MOV W0,#1    | LDAPR W0,[X1] ;
+ STR W0,[X1]  | LDR W2,[X3]   ;
+ MOV W2,#1    |               ;
+ STLR W2,[X3] |               ;
+
+exists (1:X0=1 /\ 1:X2=0)
+Generated assembler
+	;START _litmus_P0
+	mov	w16, #1                         ; =0x1
+	str	w16, [x14]
+	mov	w15, #1                         ; =0x1
+	stlr	w15, [x13]
+	;START _litmus_P1
+	ldapr	w1, [x16]
+	ldr	w0, [x17]
+Test MP+rel+acqpc Allowed
+Histogram (3 states)
+5000006:>1:X0=0; 1:X2=0;
+2     :>1:X0=0; 1:X2=1;
+4999992:>1:X0=1; 1:X2=1;
+No
+
+Witnesses
+Positive: 0, Negative: 10000000
+Condition exists (1:X0=1 /\ 1:X2=0) is NOT validated
+Hash=1925e134aadf32828898a1a2871beb42
+Observation MP+rel+acqpc Never 0 10000000
+Time MP+rel+acqpc 0.57
+Revision exported, version 7.58
+Command line: litmus7 -os mac -affinity none -r 100 -o hw/MP+rel+acqpc litmus/MP+rel+acqpc.arm.litmus
+Parameters
+#define SIZE_OF_TEST 100000
+#define NUMBER_OF_RUN 100
+#define AVAIL 1
+#define STRIDE (-1)
+#define MAX_LOOP 0
+/* gcc options: -Wall -std=gnu99 -O2 */
+/* barrier: user */
+/* launch: changing */
+/* affinity: none */
+/* memory: direct */
+/* safer: write */
+/* preload: random */
+/* speedcheck: no */
+/* alloc: dynamic */
+GCC=gcc
+LITMUSOPTS=
+Fri Nov 27 16:12:46 CST 2026
