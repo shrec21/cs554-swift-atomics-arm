@@ -1,0 +1,60 @@
+Fri Nov 27 16:08:36 CST 2026
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Results for litmus/MP+plain.arm.litmus %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+AArch64 MP+plain
+
+{
+ 0:X1=x; 0:X3=y;
+ 1:X1=y; 1:X3=x;
+}
+ P0          | P1          ;
+ MOV W0,#1   | LDR W0,[X1] ;
+ STR W0,[X1] | LDR W2,[X3] ;
+ MOV W2,#1   |             ;
+ STR W2,[X3] |             ;
+
+exists (1:X0=1 /\ 1:X2=0)
+Generated assembler
+	;START _litmus_P0
+	mov	w16, #1                         ; =0x1
+	str	w16, [x14]
+	mov	w15, #1                         ; =0x1
+	str	w15, [x13]
+	;START _litmus_P1
+	ldr	w1, [x16]
+	ldr	w0, [x17]
+Test MP+plain Allowed
+Histogram (4 states)
+500017:>1:X0=0; 1:X2=0;
+19    *>1:X0=1; 1:X2=0;
+93    :>1:X0=0; 1:X2=1;
+499871:>1:X0=1; 1:X2=1;
+Ok
+
+Witnesses
+Positive: 19, Negative: 999981
+Condition exists (1:X0=1 /\ 1:X2=0) is validated
+Hash=211d5b298572012a0869d4ded6a40b7f
+Observation MP+plain Sometimes 19 999981
+Time MP+plain 0.09
+Revision exported, version 7.58
+Command line: litmus7 -os mac -affinity none -o hw/MP+plain litmus/MP+plain.arm.litmus
+Parameters
+#define SIZE_OF_TEST 100000
+#define NUMBER_OF_RUN 10
+#define AVAIL 1
+#define STRIDE (-1)
+#define MAX_LOOP 0
+/* gcc options: -Wall -std=gnu99 -O2 */
+/* barrier: user */
+/* launch: changing */
+/* affinity: none */
+/* memory: direct */
+/* safer: write */
+/* preload: random */
+/* speedcheck: no */
+/* alloc: dynamic */
+GCC=gcc
+LITMUSOPTS=
+Fri Nov 27 16:08:36 CST 2026
