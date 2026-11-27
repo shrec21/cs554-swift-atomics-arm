@@ -20,3 +20,14 @@ Sound means: ARM never allows an outcome the source model forbids.
    Every major compiler makes this same tradeoff.
 4. IRIW is allowed by RC11 for release/acquire but forbidden on ARM, because ARMv8
    is multi-copy atomic. ARM gives more than Swift promises, which is safe.
+
+## On real hardware (litmus7, Apple Silicon, macOS 15.6)
+
+| Test | herd (ARM model) | Runs | Bad outcome seen |
+|---|---|---|---|
+| MP plain (str/ldr) | Sometimes | 1M | 19 times |
+| MP stlr/ldapr (Swift output) | Never | 10M | never |
+| LB plain (Swift output) | Sometimes | 10M | never |
+
+macOS can't pin threads to cores, so the threads overlapped in only a small
+share of runs. "Never" here is supporting evidence, not proof.
